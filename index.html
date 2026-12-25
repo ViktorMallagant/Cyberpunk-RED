@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151c">
+<title>Night City 2045 • Interactive Atlas</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="atlas.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Night City Atlas home"><span class="brand-mark">NC</span><span><strong>NIGHT CITY</strong><small>2045 / INTERACTIVE ATLAS</small></span></a>
+  <div class="top-actions"><span class="connection"><i></i> CITY DATABASE</span><button id="edit-toggle" title="Place and refine map pins">Pin editor</button></div>
+</header>
+<main class="layout">
+<aside class="sidebar" aria-label="Location directory">
+  <div class="directory-head"><div class="eyebrow">LOCATION DIRECTORY</div><h1>Explore the city.</h1><p>Search a name or district location ID.</p>
+    <label for="search" class="sr">Search locations</label><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="e.g. DT-01 or Afterlife"></div>
+    <label for="district">District</label><select id="district"></select>
+    <div class="directory-meta"><span id="count"></span><button class="linkbtn" id="placed-filter" aria-pressed="false">Placed only</button></div>
+  </div>
+  <section id="detail" class="detail" hidden aria-live="polite"></section>
+  <div id="location-list" class="location-list" aria-label="Search results"></div>
+  <footer class="side-footer"><span>Night City 2045, R. Talsorian Games</span><button id="help-toggle" class="linkbtn">About / Help</button></footer>
+</aside>
+<section class="map-area" aria-label="Interactive Night City map">
+  <div id="map" tabindex="0" aria-label="Map. Use mouse wheel or plus and minus to zoom, arrow keys to pan.">
+    <div id="stage"><img id="atlas-image" draggable="false" alt="Night City 2045 atlas"></div>
+    <div id="markers"></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div class="map-toolbar"><div class="layer-switch" role="group" aria-label="Map layer"><button data-layer="districts" aria-pressed="true">District names</button><button data-layer="streets" aria-pressed="false">Street names</button></div><button id="toggle-pins" aria-pressed="true">Pins on</button></div>
+    <div class="zoom-controls"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="reset" title="City overview" aria-label="City overview">⌂</button></div>
+    <div id="editor" class="editor" hidden></div>
+    <div id="map-error" hidden><strong>Map layer unavailable</strong><p>Choose a local copy of the matching atlas image.</p><label class="file-label">Choose district map<input type="file" accept="image/*" id="base-file"></label><label class="file-label">Choose street map<input type="file" accept="image/*" id="street-file"></label></div>
+    <div class="map-bottom"><div id="legend"><i class="legend-dot"></i> Placed location <i class="legend-dot approx"></i> Approximate <i class="legend-district"></i> District</div><span id="zoom-label"></span></div>
+  </div>
+  <div class="statusbar"><span id="status">Loading map…</span><span id="coords">X — &nbsp; Y —</span></div>
+</section>
+</main>
+<dialog id="help"><button id="close-help" class="close" aria-label="Close help">×</button><h2>Night City 2045 Atlas</h2><p>Explore all 24 districts through a searchable index. Each location uses a district mnemonic and its original guide number, e.g. <strong>DT-01</strong> or <strong>UD-11A</strong>. The guide’s original district letter and printed page are available in the details.</p><p>Drag to pan, scroll to zoom, and hover over or select a pin. Locations not yet plotted remain in the directory and don't show misleading pins. Downtown is the pilot district; its plotted coordinates are approximate.</p><p>Pin editor lets you place or refine any selected location. Changes remain in this browser until you export the JSON and incorporate it into the repository.</p><p>Atlas artwork © R. Talsorian Games. This is an unofficial campaign reference based on <em>Night City 2045</em>. The sourcebook PDF is not distributed here.</p></dialog>
+</body></html>
