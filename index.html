@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#11151c">
 <title>Night City 2045 • Interactive Atlas</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="atlas.js"></script>
+<script defer src="data.js"></script><script defer src="rail-data.js"></script><script defer src="atlas.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -14,10 +14,10 @@
 </header>
 <main class="layout">
 <aside class="sidebar" aria-label="Location directory">
-  <div class="directory-head"><div class="eyebrow">LOCATION DIRECTORY</div><h1>Explore the city.</h1><p>Search a name or district location ID.</p>
-    <label for="search" class="sr">Search locations</label><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="e.g. DT-01 or Afterlife"></div>
+  <div class="directory-head"><div class="eyebrow">LOCATION DIRECTORY</div><h1>Explore the city.</h1><p>Search a name, location ID or rail stop.</p>
+    <label for="search" class="sr">Search locations</label><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="e.g. DT-01, Afterlife, RL-04"></div>
     <label for="district">District</label><select id="district"></select>
-    <div class="directory-meta"><span id="count"></span><button class="linkbtn" id="placed-filter" aria-pressed="false">Placed only</button></div>
+    <div class="directory-meta"><span id="count"></span><button class="linkbtn" id="rail-only" aria-pressed="false" hidden>Rail only</button><button class="linkbtn" id="placed-filter" aria-pressed="false">Placed only</button></div>
   </div>
   <section id="detail" class="detail" hidden aria-live="polite"></section>
   <div id="location-list" class="location-list" aria-label="Search results"></div>
@@ -25,10 +25,12 @@
 </aside>
 <section class="map-area" aria-label="Interactive Night City map">
   <div id="map" tabindex="0" aria-label="Map. Use mouse wheel or plus and minus to zoom, arrow keys to pan.">
-    <div id="stage"><img id="atlas-image" draggable="false" alt="Night City 2045 atlas"></div>
+    <div id="stage"><img id="atlas-image" draggable="false" alt="Night City 2045 atlas"><svg id="rail-routes" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" hidden></svg></div>
     <div id="markers"></div>
     <div id="tooltip" role="tooltip" hidden></div>
-    <div class="map-toolbar"><div class="layer-switch" role="group" aria-label="Map layer"><button data-layer="districts" aria-pressed="true">District names</button><button data-layer="streets" aria-pressed="false">Street names</button></div><button id="toggle-pins" aria-pressed="true">Pins on</button></div>
+    <div class="map-toolbar"><div class="layer-switch" role="group" aria-label="Map layer"><button data-layer="districts" aria-pressed="true">District names</button><button data-layer="streets" aria-pressed="false">Street names</button></div><button id="toggle-pins" aria-pressed="true">Pins on</button><button id="toggle-rail" aria-pressed="false" aria-controls="rail-panel">Rail off</button>
+      <div id="rail-panel" class="rail-panel" role="group" aria-label="Rail line filters" hidden></div>
+    </div>
     <div class="zoom-controls"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="reset" title="City overview" aria-label="City overview">⌂</button></div>
     <div id="editor" class="editor" hidden></div>
     <div id="map-error" hidden><strong>Map layer unavailable</strong><p>Choose a local copy of the matching atlas image.</p><label class="file-label">Choose district map<input type="file" accept="image/*" id="base-file"></label><label class="file-label">Choose street map<input type="file" accept="image/*" id="street-file"></label></div>
@@ -37,5 +39,5 @@
   <div class="statusbar"><span id="status">Loading map…</span><span id="coords">X — &nbsp; Y —</span></div>
 </section>
 </main>
-<dialog id="help"><button id="close-help" class="close" aria-label="Close help">×</button><h2>Night City 2045 Atlas</h2><p>Explore all 24 districts through a searchable index. Each location uses a district mnemonic and its original guide number, e.g. <strong>DT-01</strong> or <strong>UD-11A</strong>. The guide’s original district letter and printed page are available in the details.</p><p>Drag to pan, scroll to zoom, and hover over or select a pin. Locations not yet plotted remain in the directory and don't show misleading pins. Downtown is the pilot district; its plotted coordinates are approximate.</p><p>Pin editor lets you place or refine any selected location. Changes remain in this browser until you export the JSON and incorporate it into the repository.</p><p>Atlas artwork © R. Talsorian Games. This is an unofficial campaign reference based on <em>Night City 2045</em>. The sourcebook PDF is not distributed here.</p></dialog>
+<dialog id="help"><button id="close-help" class="close" aria-label="Close help">×</button><h2>Night City 2045 Atlas</h2><p>Explore all 24 districts through a searchable index. Each location uses a district mnemonic and its original guide number, e.g. <strong>DT-01</strong> or <strong>UD-11A</strong>. The guide’s original district letter and printed page are available in the details.</p><p>Drag to pan, scroll to zoom, and hover over or select a pin. Locations not yet plotted remain in the directory and don't show misleading pins. Downtown’s 23 plotted locations are verified. Turn on Rail to see the six rail lines and 50 stops from guide p. 27. Rail IDs use RL-01 through RL-50, independently of district location IDs. Shared stops have one marker. Rail coordinates are approximate because the flashmap is schematic.</p><p>Pin editor lets you place or refine any selected location. Changes remain in this browser until you export the JSON and incorporate it into the repository.</p><p>Atlas artwork © R. Talsorian Games. This is an unofficial campaign reference based on <em>Night City 2045</em>. The sourcebook PDF is not distributed here.</p></dialog>
 </body></html>

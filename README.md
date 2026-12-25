@@ -8,6 +8,12 @@ Use a stable district mnemonic, a hyphen, the original entry number padded to at
 
 The location index records the guide's printed page numbers, rather than copying the sourcebook's prose. Map placements are in original 6600 × 10200 atlas pixels, origin at top left; null coordinates mean not yet placed. Approximate points are explicitly flagged until verified. The supplied map artwork is credited to R. Talsorian Games; Cyberpunk RED and Night City are their respective rights holders' properties. This is a fan-made campaign tool, not an official product.
 
+## Rail network
+
+The separate **Rail** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. Positions are provisional and schematic, not verified entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rail is enabled. The location and rail overlays have independent controls; each individual line can be filtered.
+
+Downtown’s 23 location pins are verified. Rail stops do not change the location numbering or guide entries.
+
 ## Running
 
 Open `index.html` or serve the repository root with any static web server. For GitHub Pages, select the `main` branch and `/ (root)` in Settings → Pages. No build step or external libraries required. The map supports user-selected local atlas files as a fallback.
