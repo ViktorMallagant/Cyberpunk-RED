@@ -10,9 +10,9 @@ The location index records the guide's printed page numbers, rather than copying
 
 ## Rail network
 
-The separate **Rails** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. Positions are provisional and schematic, not verified entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rails is enabled. The Labels, Pins, and Rails overlays have independent controls; each individual rail line can be filtered. The Executive Monorail loop and its two branches meet at RL-39 (Charter Hill Station).
+The separate **Rails** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. Positions are provisional and schematic, not verified entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rails is enabled. The Labels, Pins, Logos, and Rails overlays have independent controls; each individual rail line can be filtered. The Executive Monorail loop and its two branches meet at RL-39 (Charter Hill Station).
 
-Downtown’s 23 location pins are verified. Little Europe’s 23 locations are provisionally plotted by registering the numbered markers on the guide’s district map (printed p. 55) against the atlas. Rail stops do not change the location numbering or guide entries.
+Downtown’s 23 location pins are verified. Little Europe’s 23 locations are verified, originally plotted by registering the numbered markers on the guide’s district map (printed p. 55) against the atlas. Rail stops do not change the location numbering or guide entries.
 
 ## Running
 
@@ -20,5 +20,9 @@ Open `index.html` or serve the repository root with any static web server. For G
 
 ## Pin editor workflow
 
-Open Pin editor, select a district location, then click the map or enter X/Y coordinates. Save provisional for review or mark verified for approved positions. Export the edits JSON and send it to the atlas maintainer for review and integration into data.js. Local changes are stored only in your browser; the public atlas changes only after incorporating edits and deploying the repository. Rail positions are maintained separately.
+Open Pin editor, select a district location or rail station, then click the map or enter X/Y coordinates. Save provisional for review or mark verified for approved positions. Export the edits JSON and send it to the atlas maintainer for review and integration into data.js. Local changes are stored only in your browser; the public atlas changes only after incorporating edits and deploying the repository. Rail positions are stored separately in the same export under railEdits. When a stop moves, connected tracks update immediately and remain attached at multi-line interchanges and branch junctions. Reset local rail edit restores the published stop and route. The export includes railRoutes (recalculated centerlines); integrate corrections and corresponding route anchors when publishing. The canonical zero-based rail-topology.js anchors preserve bends and junctions.
 
+
+## Logos overlay
+
+The supplied logo artwork is served as optimized transparent WebP assets and independently toggled with Logos. Gang influence placements follow the corresponding icons in the district mini-maps, and matched organization logos use the numbered reference location. Logo dimensions are atlas pixels and scale with zoom. Verified locations retain their approved pin positions; logo-only positions are provisional. Unmatched or ambiguous logo files are not assigned arbitrary locations.
