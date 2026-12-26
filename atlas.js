@@ -5,8 +5,8 @@ const rail=window.NC_RAIL, railLines=new Map(rail.lines.map(l=>[l.id,l])), stati
 const railEnabledLines=new Set(rail.lines.map(l=>l.id));
 const $=id=>document.getElementById(id),map=$("map"),stage=$("stage"),markers=$("markers"),img=$("atlas-image"),tip=$("tooltip"),list=$("location-list"),search=$("search"),district=$("district"),detail=$("detail"),editor=$("editor");
 const byDistrict=new Map(districts.map(d=>[d.code,d])), byId=new Map([...locations,...stationEntries].map(l=>[l.id,l]));
-const paths={districts:"assets/districts.webp",streets:"assets/streets.webp"}, edited={};
-let layer="districts",showPins=true,showRail=false,railOnly=false,placedOnly=false,selected=null,editing=false,ready=false,scale=.1,minScale=.04,maxScale=1.5,tx=0,ty=0,drag=null,filtered=[],pinNodes=[],frame=0;
+let basePath="assets/streets-clean.webp"; const edited={};
+let showLabels=true,showPins=true,showRail=false,railOnly=false,placedOnly=false,selected=null,editing=false,ready=false,scale=.1,minScale=.04,maxScale=1.5,tx=0,ty=0,drag=null,filtered=[],pinNodes=[],frame=0;
 try {const old=JSON.parse(localStorage.getItem("nc2045-edits-v1")||"{}");for(const [id,patch] of Object.entries(old)){if(byId.has(id)&&!byId.get(id).rail&&validPatch(patch))edited[id]=patch;}} catch {}
 function validPatch(p){return p&&((p.x===null&&p.y===null)||(Number.isFinite(p.x)&&p.x>=0&&p.x<=W&&Number.isFinite(p.y)&&p.y>=0&&p.y<=H))&&["approximate","verified","unplaced"].includes(p.positionStatus)&&(!("description" in p)||typeof p.description==="string");}
 function applyEdits(){for(const [id,p] of Object.entries(edited))Object.assign(byId.get(id),p);}
@@ -30,15 +30,57 @@ function renderDetail(){const l=byId.get(selected);if(!l){detail.hidden=true;ret
 if(l.rail){detail.hidden=false;const top=node("div","detail-top");top.append(node("span","id",l.id),node("span","badge",l.lines.length>1?"Interchange":"Rail stop"));const close=button("×",()=>{selected=null;renderDetail();renderEditor();refresh();},"linkbtn");close.setAttribute("aria-label","Close rail stop details");top.append(close);detail.replaceChildren(top,node("h2",null,l.name));for(const lineId of l.lines){const line=railLines.get(lineId),row=node("div","meta rail-detail-line");const sw=node("span","rail-swatch");sw.style.background=line.color;row.append(sw,node("span",null,line.name));detail.append(row);}detail.append(node("p",null,"Guide: rail stop #"+l.guideNumber+" · p. 27 · approximate schematic position"+(l.offAtlas?" · east of the atlas artwork":"")),button("Center on stop",()=>{setRail(true);centerAt(l.x,l.y,Math.max(.65,scale));}));return;}
 let d=byDistrict.get(l.district);detail.hidden=false;const top=node("div","detail-top");top.append(node("span","id",l.id),node("span","badge",isPlaced(l)?l.positionStatus==="approximate"?"Approximate":"Verified":"Unplaced"));const close=button("×",()=>{selected=null;renderDetail();renderEditor();refresh();},"linkbtn");close.setAttribute("aria-label","Close location details");top.append(close);const heading=node("h2",null,l.name),meta=node("div","meta",d.name+(l.category?" · "+l.category:""));const src=node("div","meta","Guide: "+d.guideLetter+" #"+l.guideNumber+" · p. "+l.guidePage+" · map p. "+l.mapPage);detail.replaceChildren(top,heading,meta);if(l.description)detail.append(node("p",null,l.description));detail.append(src);if(l.security!=null)detail.append(node("div","meta","Location Security Code: "+l.security));detail.append(node("div","meta","District Security: "+d.security+" · Utility: "+d.utility));if(isPlaced(l))detail.append(button("Center on pin",()=>centerAt(l.x,l.y,.7)));else detail.append(button("View district",()=>focusDistrict(d.code,false)));if(editing)detail.append(button("Edit position",()=>{renderEditor();map.focus();}));}
 function selectLocation(id,focus){const l=byId.get(id);if(!l)return;selected=id;if(l.rail){setRail(true,false);if(!railVisible(l)){for(const line of l.lines)railEnabledLines.add(line);syncRail();}}renderDetail();renderEditor();refresh();if(focus){if(isPlaced(l))centerAt(l.x,l.y,Math.max(scale,.65));else focusDistrict(l.district,false);}const row=list.querySelector('[data-id="'+id+'"]');if(row)row.scrollIntoView({block:"nearest"});}
-function rebuildPins(){tip.hidden=true;pinNodes=[];const frag=document.createDocumentFragment();for(const d of districts){const el=button(d.code,()=>focusDistrict(d.code,true),"marker district-marker");el.setAttribute("aria-label",d.name+" district");el.addEventListener("pointerenter",()=>showTip(el,d,null));el.addEventListener("pointerleave",hideTip);el.addEventListener("focus",()=>showTip(el,d,null));el.addEventListener("blur",hideTip);frag.append(el);pinNodes.push({el,x:d.x,y:d.y,d:true,code:d.code});}
+function rebuildPins(){tip.hidden=true;pinNodes=[];const frag=document.createDocumentFragment();
 for(const l of filtered.filter(l=>!l.rail&&isPlaced(l))){const el=button("",()=>selectLocation(l.id,false),"marker "+(l.positionStatus==="approximate"?"approx ":"")+(selected===l.id?"selected":""));const dot=node("span","pin-dot");const label=node("span","pin-label",l.id);el.append(dot,label);el.setAttribute("aria-label",l.id+" "+l.name);el.addEventListener("pointerenter",()=>showTip(el,byDistrict.get(l.district),l));el.addEventListener("pointerleave",hideTip);el.addEventListener("focus",()=>showTip(el,byDistrict.get(l.district),l));el.addEventListener("blur",hideTip);frag.append(el);pinNodes.push({el,x:l.x,y:l.y,d:false,code:l.district,label,id:l.id});}for(const l of stationEntries){const el=button("",()=>selectLocation(l.id,false),"marker rail-marker "+(selected===l.id?"selected":""));const dot=node("span","station-dot"),label=node("span","pin-label",l.id);const colors=l.lines.map(id=>railLines.get(id).color);dot.style.background=colors.length>1?"linear-gradient(90deg,"+colors[0]+" 0 50%,"+colors[1]+" 50% 100%)":colors[0];el.style.setProperty("--station-color",colors[0]);el.append(dot,label);el.setAttribute("aria-label",l.id+" "+l.name+" — "+railNames(l));el.addEventListener("pointerenter",()=>showRailTip(el,l));el.addEventListener("pointerleave",hideTip);el.addEventListener("focus",()=>showRailTip(el,l));el.addEventListener("blur",hideTip);frag.append(el);pinNodes.push({el,x:l.x,y:l.y,rail:true,station:l,label,id:l.id});}
 markers.replaceChildren(frag);schedule();}
 function showTip(el,d,l){if(!ready)return;tip.replaceChildren(node("div","id",l?l.id:d.code+" / "+d.guideLetter),node("h3",null,l?l.name:d.name),node("p",null,l?d.name+" · guide p. "+l.guidePage+" · "+(l.positionStatus==="approximate"?"approximate position":"verified position"):d.region+" · guide p. "+d.guidePage));if(l?.description)tip.append(node("p",null,l.description));placeTip(el);}
 function showRailTip(el,l){if(!ready)return;tip.replaceChildren(node("div","id",l.id+(l.lines.length>1?" · INTERCHANGE":" · RAIL")),node("h3",null,l.name),node("p",null,railNames(l)),node("p",null,"Guide #"+l.guideNumber+" · p. 27 · approximate position"));placeTip(el);}
 function placeTip(el){tip.hidden=false;const r=el.getBoundingClientRect(),m=map.getBoundingClientRect();let x=r.right-m.left+9,y=r.top-m.top-tip.offsetHeight/2;x=Math.max(8,Math.min(x,m.width-tip.offsetWidth-8));y=Math.max(50,Math.min(y,m.height-tip.offsetHeight-12));if(x<r.right-m.left&&r.left-m.left-tip.offsetWidth-9>0)x=r.left-m.left-tip.offsetWidth-9;tip.style.left=x+"px";tip.style.top=y+"px";}
 function hideTip(){tip.hidden=true;}
+// Labels use original atlas pixel coordinates, and do not alter district focus points or pins.
+const mapLabels=$("map-labels"), labelNodes=[];
+const districtLabelText={
+  LE:"Little\nEurope",UM:"Upper\nMarina",DT:"Downtown",HZ:"The Hot\nZone",LC:"Little\nChina",
+  UD:"University\nDistrict",GL:"The\nGlen",OJ:"Old\nJapantown",SNC:"South\nNight\nCity",
+  PNC:"Port of\nNight City",RZ:"Reclamation\nZone",OCZ:"Old\nCombat\nZone",
+  NMB:"NorCal\nMilitary\nBase",WD:"Watson\nDevelopment",KB:"Kabuki",NWB:"New\nWestbrook",
+  CH:"Charter\nHill",EZ:"Executive\nZone",HD:"Heywood\nDocks",NH:"North\nHeywood",
+  HIZ:"Heywood\nIndustrial\nZone",SD:"Santo\nDomingo",PP:"Pacifica\nPlayground",RC:"Rancho\nCoronado"
+};
+const geographicLabels=[
+  {name:"Estero Bay",text:"Estero\nBay",x:2475,y:1695},
+  {name:"Morro Rock",text:"Morro\nRock",x:1385,y:3955},
+  {name:"Del Coronado Bay",text:"Del Coronado\nBay",x:2305,y:3785},
+  {name:"Coronado Bay Bridge",text:"Coronado Bay\nBridge",x:2840,y:3870},
+  {name:"San Morro Bridge",text:"San Morro\nBridge",x:4215,y:5205},
+  {name:"Morro Canal",text:"Morro\nCanal",x:3575,y:5940},
+  {name:"San Morro Bay",text:"San Morro\nBay",x:2140,y:6290},
+  {name:"Pacifica Bridge",text:"Pacifica\nBridge",x:2960,y:6285},
+  {name:"Laguna Reservoir",text:"Laguna\nReservoir",x:5745,y:6485}
+];
+function initLabels(){
+  const frag=document.createDocumentFragment();
+  for(const d of districts){
+    const el=button(districtLabelText[d.code]||d.name,()=>{if(!editing)focusDistrict(d.code,true);},"map-label district-label");
+    el.setAttribute("aria-label",d.name+" district");el.title="View "+d.name;frag.append(el);
+    labelNodes.push({el,x:d.x,y:d.y,geo:false});
+  }
+  for(const g of geographicLabels){const el=node("span","map-label geographic-label",g.text);el.setAttribute("aria-label",g.name);frag.append(el);labelNodes.push({el,x:g.x,y:g.y,geo:true});}
+  mapLabels.replaceChildren(frag);
+}
+function drawLabels(){
+  mapLabels.hidden=!showLabels||!ready;
+  if(mapLabels.hidden)return;
+  const ds=Math.max(9,Math.min(21,scale*88)),gs=Math.max(8,Math.min(18,scale*75));
+  for(const p of labelNodes){const x=tx+p.x*scale,y=ty+p.y*scale;
+    p.el.hidden=x<-125||x>map.clientWidth+125||y<-65||y>map.clientHeight+65;
+    if(!p.el.hidden){p.el.style.left=x+"px";p.el.style.top=y+"px";p.el.style.fontSize=(p.geo?gs:ds)+"px";}
+  }
+}
+initLabels();
+$("toggle-labels").onclick=()=>{showLabels=!showLabels;$("toggle-labels").setAttribute("aria-pressed",showLabels);$("toggle-labels").textContent=showLabels?"Labels on":"Labels off";schedule();};
 function schedule(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;draw();});}
-function draw(){stage.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";const compact=scale<.26,labels=scale>=.36;for(const p of pinNodes){const x=tx+p.x*scale,y=ty+p.y*scale;const visible=ready&&x>=-45&&x<=map.clientWidth+45&&y>=-15&&y<=map.clientHeight+15&&(p.rail?showRail&&railVisible(p.station):showPins&&(p.d?compact&&!district.value:(!compact||p.id===selected||district.value)));p.el.hidden=!visible;if(visible){p.el.style.left=x+"px";p.el.style.top=y+"px";if(p.label){p.label.hidden=!labels&&p.id!==selected;p.el.classList.toggle("full",labels||p.id===selected);}}}updateRailStroke();$("zoom-label").textContent=Math.round(scale*100)+"%";hideTip();}
+function draw(){stage.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";drawLabels();const compact=scale<.26,labels=scale>=.36;for(const p of pinNodes){const x=tx+p.x*scale,y=ty+p.y*scale;const visible=ready&&x>=-45&&x<=map.clientWidth+45&&y>=-15&&y<=map.clientHeight+15&&(p.rail?showRail&&railVisible(p.station):showPins&&(!compact||p.id===selected||district.value));p.el.hidden=!visible;if(visible){p.el.style.left=x+"px";p.el.style.top=y+"px";if(p.label){p.label.hidden=!labels&&p.id!==selected;p.el.classList.toggle("full",labels||p.id===selected);}}}updateRailStroke();$("zoom-label").textContent=Math.round(scale*100)+"%";hideTip();}
 function clampView(){const mw=map.clientWidth,mh=map.clientHeight,margin=120,w=showRail?railBounds.width:W;if(w*scale<mw)tx=(mw-w*scale)/2;else tx=Math.min(margin,Math.max(mw-w*scale-margin,tx));if(H*scale<mh)ty=(mh-H*scale)/2;else ty=Math.min(margin,Math.max(mh-H*scale-margin,ty));}
 function updateView(){clampView();schedule();}
 function centerAt(x,y,s){scale=Math.min(maxScale,Math.max(minScale,s));tx=map.clientWidth/2-x*scale;ty=map.clientHeight/2-y*scale;updateView();}
@@ -54,11 +96,10 @@ map.addEventListener("pointermove",e=>{if(pointers.has(e.pointerId))pointers.set
 function pointerEnd(e,cancel){pointers.delete(e.pointerId);if(pinch){pinch=null;drag=null;map.classList.remove("dragging");return;}if(drag?.id!==e.pointerId)return;const click=!drag.moved&&!cancel;drag=null;map.classList.remove("dragging");if(click&&editing&&selected&&ready&&!byId.get(selected)?.rail){const p=atlasPoint(e);if(p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H)savePatch(byId.get(selected),{x:p.x,y:p.y,positionStatus:"approximate"});}}
 map.addEventListener("pointerup",e=>pointerEnd(e,false));map.addEventListener("pointercancel",e=>pointerEnd(e,true));
 map.addEventListener("keydown",e=>{if(e.target!==map)return;if(e.key==="+"||e.key==="=")zoomTo(scale*1.3);else if(e.key==="-")zoomTo(scale/1.3);else if(e.key==="Home")cityOverview();else if(e.key==="ArrowLeft")tx+=70;else if(e.key==="ArrowRight")tx-=70;else if(e.key==="ArrowUp")ty+=70;else if(e.key==="ArrowDown")ty-=70;else return;e.preventDefault();updateView();});
-function loadLayer(){ready=false;markers.hidden=true;img.hidden=false;status("Loading "+(layer==="districts"?"district-name":"street-name")+" atlas…");img.src=paths[layer];document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.layer===layer));}
+function loadLayer(){ready=false;markers.hidden=true;mapLabels.hidden=true;img.hidden=false;status("Loading street-name atlas…");img.src=basePath;}
 img.addEventListener("load",()=>{if(img.naturalWidth!==W||img.naturalHeight!==H){img.hidden=true;$("map-error").hidden=false;status("Incorrect image dimensions; select the original 6600 × 10200 atlas.");return;}ready=true;markers.hidden=false;$("map-error").hidden=true;status("Drag to pan · scroll to zoom · select any location");schedule();});
 img.addEventListener("error",()=>{ready=false;img.hidden=true;$("map-error").hidden=false;status("Atlas image failed to load.");schedule();});
-for(const b of document.querySelectorAll("[data-layer]"))b.addEventListener("click",()=>{if(layer!==b.dataset.layer){layer=b.dataset.layer;loadLayer();}});
-for(const [input,name] of [["base-file","districts"],["street-file","streets"]])$(input).addEventListener("change",e=>{const f=e.target.files[0];if(f){if(paths[name].startsWith("blob:"))URL.revokeObjectURL(paths[name]);paths[name]=URL.createObjectURL(f);layer=name;loadLayer();}});
+$("base-file").addEventListener("change",e=>{const f=e.target.files[0];if(f){if(basePath.startsWith("blob:"))URL.revokeObjectURL(basePath);basePath=URL.createObjectURL(f);loadLayer();}});
 $("zoom-in").onclick=()=>zoomTo(scale*1.35);$("zoom-out").onclick=()=>zoomTo(scale/1.35);$("reset").onclick=()=>{district.value="";search.value="";selected=null;railOnly=false;$("rail-only").setAttribute("aria-pressed","false");renderDetail();refresh();renderEditor();cityOverview();};
 $("toggle-pins").onclick=()=>{showPins=!showPins;$("toggle-pins").setAttribute("aria-pressed",showPins);$("toggle-pins").textContent=showPins?"Pins on":"Pins off";schedule();};
 district.addEventListener("change",()=>{railOnly=false;$("rail-only").setAttribute("aria-pressed","false");selected=null;renderDetail();renderEditor();refresh();if(district.value)focusDistrict(district.value,false);else cityOverview();});
@@ -74,9 +115,10 @@ railSvg.setAttribute("viewBox","0 0 "+railBounds.width+" "+railBounds.height);
 railSvg.setAttribute("width",railBounds.width);railSvg.setAttribute("height",railBounds.height);
 for(const line of rail.lines){const g=document.createElementNS(svgNS,"g");g.dataset.railLine=line.id;for(const pts of line.paths){const coord=pts.map(p=>p.join(",")).join(" ");const halo=document.createElementNS(svgNS,"polyline"),stroke=document.createElementNS(svgNS,"polyline");for(const el of [halo,stroke]){el.setAttribute("points",coord);el.setAttribute("fill","none");el.setAttribute("stroke-linecap","round");el.setAttribute("stroke-linejoin","round");}halo.setAttribute("stroke",line.id==="cargo"?"#e1e5ed":"#12131c");stroke.setAttribute("stroke",line.id==="cargo"?"#12131c":line.color);g.append(halo,stroke);railPaths.push({halo,stroke});}railSvg.append(g);const short={red:"Red",green:"Green",blue:"Blue",orange:"Orange",cargo:"Cargo",mono:"Monorail"}[line.id];const b=button("",()=>{if(railEnabledLines.has(line.id))railEnabledLines.delete(line.id);else railEnabledLines.add(line.id);syncRail();refresh();},"rail-line");b.setAttribute("aria-label",line.name);const sw=node("span","rail-swatch");sw.style.background=line.id==="cargo"?"#12131c":line.color;if(line.id==="cargo")sw.style.border="1px solid #e1e5ed";b.append(sw,node("span",null,short));railPanel.append(b);railButtons.set(line.id,{b,g});}
 function updateRailStroke(){if(!showRail)return;const w=Math.max(2.5,3.6/scale);for(const {halo,stroke} of railPaths){halo.setAttribute("stroke-width",w+2.4/scale);stroke.setAttribute("stroke-width",w);}}
-function syncRail(){for(const [id,{b,g}] of railButtons){const active=railEnabledLines.has(id);b.setAttribute("aria-pressed",active);g.style.display=active?"":"none";}railSvg.hidden=!showRail;railSvg.toggleAttribute("hidden",!showRail);railPanel.hidden=!showRail;$("rail-only").hidden=!showRail;$("toggle-rail").textContent=showRail?"Rail on":"Rail off";$("toggle-rail").setAttribute("aria-pressed",showRail);map.classList.toggle("rail-enabled",showRail);updateRailStroke();}
+function syncRail(){for(const [id,{b,g}] of railButtons){const active=railEnabledLines.has(id);b.setAttribute("aria-pressed",active);g.style.display=active?"":"none";}railSvg.hidden=!showRail;railSvg.toggleAttribute("hidden",!showRail);railPanel.hidden=!showRail;$("rail-only").hidden=!showRail;$("toggle-rail").textContent=showRail?"Rails on":"Rails off";$("toggle-rail").setAttribute("aria-pressed",showRail);map.classList.toggle("rail-enabled",showRail);updateRailStroke();}
 function setRail(on,doRefresh=true){showRail=on;if(!on){railOnly=false;$("rail-only").setAttribute("aria-pressed","false");if(byId.get(selected)?.rail){selected=null;renderDetail();renderEditor();}}syncRail();updateView();if(doRefresh)refresh();}
 $("toggle-rail").onclick=()=>setRail(!showRail);
 syncRail();
 refresh();cityOverview();loadLayer();
 })();
+

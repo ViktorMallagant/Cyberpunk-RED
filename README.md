@@ -1,6 +1,6 @@
 # Night City 2045 Interactive Atlas
 
-An unofficial Cyberpunk RED campaign reference for browsing Night City in 2045. This repository holds the web app and the supplied atlas layers, not the sourcebook PDF.
+An unofficial Cyberpunk RED campaign reference for browsing Night City in 2045. This repository holds the web app and the supplied atlas artwork, not the sourcebook PDF.
 
 ## Location IDs
 
@@ -10,10 +10,15 @@ The location index records the guide's printed page numbers, rather than copying
 
 ## Rail network
 
-The separate **Rail** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. Positions are provisional and schematic, not verified entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rail is enabled. The location and rail overlays have independent controls; each individual line can be filtered.
+The separate **Rails** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. Positions are provisional and schematic, not verified entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rails is enabled. The Labels, Pins, and Rails overlays have independent controls; each individual rail line can be filtered. The Executive Monorail loop and its two branches meet at RL-39 (Charter Hill Station).
 
 Downtown’s 23 location pins are verified. Rail stops do not change the location numbering or guide entries.
 
 ## Running
 
-Open `index.html` or serve the repository root with any static web server. For GitHub Pages, select the `main` branch and `/ (root)` in Settings → Pages. No build step or external libraries required. The map supports user-selected local atlas files as a fallback.
+Open `index.html` or serve the repository root with any static web server. For GitHub Pages, select the `main` branch and `/ (root)` in Settings → Pages. No build step or external libraries required. The map uses the supplied street-name-only 6600 × 10200 atlas, with district and geographic text drawn as a separate overlay. It supports a user-selected local copy of that map as a fallback.
+
+## Pin editor workflow
+
+Open Pin editor, select a district location, then click the map or enter X/Y coordinates. Save provisional for review or mark verified for approved positions. Export the edits JSON and send it to the atlas maintainer for review and integration into data.js. Local changes are stored only in your browser; the public atlas changes only after incorporating edits and deploying the repository. Rail positions are maintained separately.
+
