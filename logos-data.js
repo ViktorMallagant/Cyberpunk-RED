@@ -1,4 +1,4 @@
-// Supplied artwork, positioned from the district mini-maps. Coordinates in original atlas pixels.
+// Supplied artwork, positioned from district mini-maps. Coordinates in original atlas pixels.
 window.NC_LOGOS = [
   {
     "id": "LG-000",
@@ -1166,5 +1166,17 @@ window.NC_LOGOS = [
     "width": 71,
     "height": 65,
     "src": "assets/logos/tanson-group.webp"
+  },
+  {
+    "id": "LG-EURO-LE",
+    "name": "Eurotrashers influence",
+    "district": "LE",
+    "guidePage": 55,
+    "kind": "influence",
+    "x": 2496,
+    "y": 4466,
+    "width": 76,
+    "height": 63,
+    "src": "assets/logos/eurotrashers.webp"
   }
 ];

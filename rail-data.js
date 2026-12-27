@@ -1,4 +1,4 @@
-// Rail flashmap, Night City 2045 p. 27. Geometry in original atlas coordinates.
+// Rail flashmap, Night City 2045 p. 27. Corrected station coordinates and route centerlines in original atlas pixels.
 window.NC_RAIL = {
   "guidePage": 27,
   "bounds": {
@@ -26,48 +26,48 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            2539,
-            2898
+            2520,
+            2808
           ],
           [
-            2783,
-            2976
+            2759,
+            2953
           ],
           [
             2975,
             2810
           ],
           [
-            3197,
-            3313
+            3120,
+            3348
           ],
           [
             2873,
-            3675
+            3679
           ],
           [
-            2784,
-            4023
+            2746,
+            4117
           ],
           [
-            3391,
-            4160
+            3340,
+            4060
           ],
           [
             3932,
             4679
           ],
           [
-            3810,
-            4969
+            3835,
+            4931
           ],
           [
-            4597,
-            5388
+            4517,
+            5341
           ],
           [
-            4174,
-            6062
+            4179,
+            6054
           ]
         ]
       ]
@@ -89,36 +89,36 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            3176,
-            3315
+            3120,
+            3348
           ],
           [
-            3821,
-            3170
+            3789,
+            3128
           ],
           [
-            4242,
-            3369
+            4260,
+            3358
           ],
           [
-            4541,
-            4104
+            4545,
+            4064
           ],
           [
-            4564,
-            4632
+            4421,
+            4579
           ],
           [
             4902,
             5586
           ],
           [
-            4183,
-            6047
+            4179,
+            6054
           ],
           [
-            3903,
-            6349
+            3824,
+            6317
           ]
         ]
       ]
@@ -141,36 +141,40 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            2792,
-            4010
+            2746,
+            4117
           ],
           [
-            2468,
-            4754
+            2429,
+            4418
           ],
           [
-            2108,
-            4658
+            2461,
+            4715
           ],
           [
-            2093,
-            4948
+            2069,
+            4575
           ],
           [
-            2489,
-            4932
+            2092,
+            4990
           ],
           [
-            2393,
-            5310
+            2535,
+            4931
+          ],
+          [
+            2369,
+            5299
           ],
           [
             2888,
             5347
           ],
           [
-            2888,
-            5629
+            2887,
+            5738
           ]
         ]
       ]
@@ -191,32 +195,32 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            2413,
-            5311
+            2369,
+            5299
           ],
           [
             2142,
             5307
           ],
           [
-            2064,
-            5769
+            2106,
+            5818
           ],
           [
-            2349,
-            5841
+            2354,
+            5888
           ],
           [
-            2918,
-            5988
+            2922,
+            5951
           ],
           [
-            2856,
-            6548
+            2821,
+            6507
           ],
           [
-            1759,
-            7217
+            1774,
+            7199
           ]
         ]
       ]
@@ -236,11 +240,15 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            3513,
+            2456,
             -120
           ],
           [
-            3493,
+            2456,
+            1148
+          ],
+          [
+            2456,
             1733
           ],
           [
@@ -252,12 +260,12 @@ window.NC_RAIL = {
             4309
           ],
           [
-            5689,
-            5373
+            5923,
+            5215
           ],
           [
-            4475,
-            5444
+            4465,
+            5416
           ],
           [
             3621,
@@ -306,16 +314,16 @@ window.NC_RAIL = {
         ],
         [
           [
-            5689,
-            5373
+            5923,
+            5215
           ],
           [
             5747,
             5916
           ],
           [
-            6804,
-            6525
+            6793,
+            6604
           ],
           [
             6763,
@@ -327,7 +335,7 @@ window.NC_RAIL = {
           ],
           [
             2041,
-            8748
+            8742
           ]
         ],
         [
@@ -364,24 +372,20 @@ window.NC_RAIL = {
       "paths": [
         [
           [
-            4318,
-            3949
+            4455,
+            4017
           ],
           [
-            4264,
-            3338
+            4194,
+            3291
           ],
           [
-            3367,
-            2834
+            3274,
+            2743
           ],
           [
-            3266,
-            2856
-          ],
-          [
-            3122,
-            2947
+            3089,
+            3029
           ],
           [
             2844,
@@ -392,20 +396,24 @@ window.NC_RAIL = {
             4013
           ],
           [
-            1997,
-            4262
+            2009,
+            4194
           ],
           [
-            2637,
-            4946
+            2118,
+            4435
           ],
           [
-            2931,
-            5549
+            2628,
+            4905
           ],
           [
-            3848,
-            5218
+            2995,
+            5538
+          ],
+          [
+            3780,
+            5308
           ],
           [
             3953,
@@ -420,32 +428,32 @@ window.NC_RAIL = {
             5033
           ],
           [
-            4362,
-            4058
+            4612,
+            4708
           ],
           [
-            4318,
-            3949
+            4455,
+            4017
           ]
         ],
         [
           [
-            4318,
-            3949
+            4455,
+            4017
           ],
           [
-            4694,
-            4028
+            4655,
+            4021
           ]
         ],
         [
           [
-            4318,
-            3949
+            4455,
+            4017
           ],
           [
-            3905,
-            4194
+            3852,
+            4245
           ]
         ]
       ]
@@ -459,8 +467,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 2539,
-      "y": 2898,
+      "x": 2520,
+      "y": 2808,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -474,8 +482,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 2783,
-      "y": 2976,
+      "x": 2759,
+      "y": 2953,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -505,8 +513,8 @@ window.NC_RAIL = {
         "red",
         "green"
       ],
-      "x": 3186,
-      "y": 3314,
+      "x": 3120,
+      "y": 3348,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -520,8 +528,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 2919,
-      "y": 3624,
+      "x": 2873,
+      "y": 3679,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -536,8 +544,8 @@ window.NC_RAIL = {
         "red",
         "blue"
       ],
-      "x": 2788,
-      "y": 4016,
+      "x": 2746,
+      "y": 4117,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -551,8 +559,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 3391,
-      "y": 4160,
+      "x": 3340,
+      "y": 4060,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -581,8 +589,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 3927,
-      "y": 5031,
+      "x": 3835,
+      "y": 4931,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -596,8 +604,8 @@ window.NC_RAIL = {
       "lines": [
         "red"
       ],
-      "x": 4459,
-      "y": 5314,
+      "x": 4517,
+      "y": 5341,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -627,8 +635,8 @@ window.NC_RAIL = {
       "lines": [
         "green"
       ],
-      "x": 3772,
-      "y": 3181,
+      "x": 3789,
+      "y": 3128,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -642,8 +650,8 @@ window.NC_RAIL = {
       "lines": [
         "green"
       ],
-      "x": 4262,
-      "y": 3418,
+      "x": 4260,
+      "y": 3358,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -657,8 +665,8 @@ window.NC_RAIL = {
       "lines": [
         "green"
       ],
-      "x": 4542,
-      "y": 4134,
+      "x": 4545,
+      "y": 4064,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -672,8 +680,8 @@ window.NC_RAIL = {
       "lines": [
         "green"
       ],
-      "x": 4563,
-      "y": 4619,
+      "x": 4421,
+      "y": 4579,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -702,8 +710,8 @@ window.NC_RAIL = {
       "lines": [
         "green"
       ],
-      "x": 3903,
-      "y": 6349,
+      "x": 3824,
+      "y": 6317,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -717,7 +725,7 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2614,
+      "x": 2429,
       "y": 4418,
       "positionStatus": "approximate",
       "guidePage": 27,
@@ -732,8 +740,8 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2504,
-      "y": 4671,
+      "x": 2461,
+      "y": 4715,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -747,8 +755,8 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2108,
-      "y": 4659,
+      "x": 2069,
+      "y": 4575,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -762,8 +770,8 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2093,
-      "y": 4948,
+      "x": 2092,
+      "y": 4990,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -777,8 +785,8 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2329,
-      "y": 4938,
+      "x": 2535,
+      "y": 4931,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -793,8 +801,8 @@ window.NC_RAIL = {
         "blue",
         "orange"
       ],
-      "x": 2412,
-      "y": 5311,
+      "x": 2369,
+      "y": 5299,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -823,8 +831,8 @@ window.NC_RAIL = {
       "lines": [
         "blue"
       ],
-      "x": 2888,
-      "y": 5629,
+      "x": 2887,
+      "y": 5738,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -853,8 +861,8 @@ window.NC_RAIL = {
       "lines": [
         "orange"
       ],
-      "x": 2064,
-      "y": 5769,
+      "x": 2106,
+      "y": 5818,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -868,8 +876,8 @@ window.NC_RAIL = {
       "lines": [
         "orange"
       ],
-      "x": 2381,
-      "y": 5849,
+      "x": 2354,
+      "y": 5888,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -883,8 +891,8 @@ window.NC_RAIL = {
       "lines": [
         "orange"
       ],
-      "x": 2918,
-      "y": 5988,
+      "x": 2922,
+      "y": 5951,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -898,8 +906,8 @@ window.NC_RAIL = {
       "lines": [
         "orange"
       ],
-      "x": 2736,
-      "y": 6621,
+      "x": 2821,
+      "y": 6507,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -913,8 +921,8 @@ window.NC_RAIL = {
       "lines": [
         "orange"
       ],
-      "x": 1759,
-      "y": 7217,
+      "x": 1774,
+      "y": 7199,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -943,8 +951,8 @@ window.NC_RAIL = {
       "lines": [
         "cargo"
       ],
-      "x": 4475,
-      "y": 5444,
+      "x": 4465,
+      "y": 5416,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -958,8 +966,8 @@ window.NC_RAIL = {
       "lines": [
         "cargo"
       ],
-      "x": 5703,
-      "y": 5307,
+      "x": 5923,
+      "y": 5215,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1003,8 +1011,8 @@ window.NC_RAIL = {
       "lines": [
         "cargo"
       ],
-      "x": 3674,
-      "y": 1733,
+      "x": 2456,
+      "y": 1148,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1018,8 +1026,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 4694,
-      "y": 4028,
+      "x": 4655,
+      "y": 4021,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1033,8 +1041,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 4318,
-      "y": 3949,
+      "x": 4455,
+      "y": 4017,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1048,8 +1056,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 3905,
-      "y": 4194,
+      "x": 3852,
+      "y": 4245,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1063,8 +1071,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 4186,
-      "y": 3294,
+      "x": 4194,
+      "y": 3291,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1078,8 +1086,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 3332,
-      "y": 2842,
+      "x": 3274,
+      "y": 2743,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1093,8 +1101,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 3195,
-      "y": 2900,
+      "x": 3089,
+      "y": 3029,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1108,8 +1116,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 1997,
-      "y": 4262,
+      "x": 2009,
+      "y": 4194,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1123,8 +1131,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 2157,
-      "y": 4433,
+      "x": 2118,
+      "y": 4435,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1138,8 +1146,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 2660,
-      "y": 4992,
+      "x": 2628,
+      "y": 4905,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1153,8 +1161,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 2889,
-      "y": 5463,
+      "x": 2995,
+      "y": 5538,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1168,8 +1176,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 3848,
-      "y": 5218,
+      "x": 3780,
+      "y": 5308,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,
@@ -1198,8 +1206,8 @@ window.NC_RAIL = {
       "lines": [
         "mono"
       ],
-      "x": 4698,
-      "y": 4784,
+      "x": 4612,
+      "y": 4708,
       "positionStatus": "approximate",
       "guidePage": 27,
       "mapPage": 27,

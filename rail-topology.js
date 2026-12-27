@@ -1,2 +1,308 @@
-// Station connections to canonical route paths; route indices and vertex/segment indices are zero-based.
-window.NC_RAIL_ANCHORS = {"red":[[{"id":"RL-01","vertex":0},{"id":"RL-02","vertex":1},{"id":"RL-03","vertex":2},{"id":"RL-04","vertex":3},{"id":"RL-05","segment":3,"t":0.858631},{"id":"RL-06","vertex":5},{"id":"RL-07","vertex":6},{"id":"RL-08","vertex":7},{"id":"RL-09","segment":8,"t":0.148512},{"id":"RL-10","segment":8,"t":0.824372},{"id":"RL-11","vertex":10}]],"green":[[{"id":"RL-04","vertex":0},{"id":"RL-11","vertex":6},{"id":"RL-12","segment":0,"t":0.924036},{"id":"RL-13","segment":2,"t":0.066698},{"id":"RL-14","vertex":3},{"id":"RL-15","vertex":4},{"id":"RL-16","vertex":5},{"id":"RL-17","vertex":7}]],"blue":[[{"id":"RL-06","vertex":0},{"id":"RL-18","segment":0,"t":0.548546},{"id":"RL-19","segment":0,"t":0.888512},{"id":"RL-20","vertex":2},{"id":"RL-21","vertex":3},{"id":"RL-22","segment":3,"t":0.596007},{"id":"RL-23","vertex":5},{"id":"RL-24","vertex":6},{"id":"RL-25","vertex":7}]],"orange":[[{"id":"RL-23","vertex":0},{"id":"RL-26","vertex":1},{"id":"RL-27","vertex":2},{"id":"RL-28","vertex":3},{"id":"RL-29","vertex":4},{"id":"RL-30","segment":5,"t":0.109316},{"id":"RL-31","vertex":6}]],"cargo":[[{"id":"RL-32","vertex":11},{"id":"RL-33","vertex":5},{"id":"RL-34","vertex":4},{"id":"RL-36","vertex":2},{"id":"RL-37","segment":1,"t":0.254571}],[{"id":"RL-34","vertex":0},{"id":"RL-35","segment":2,"t":0.259181}],[]],"mono":[[{"id":"RL-39","vertex":0},{"id":"RL-39","vertex":15},{"id":"RL-41","segment":1,"t":0.087039},{"id":"RL-42","segment":2,"t":0.347309},{"id":"RL-43","segment":3,"t":0.490333},{"id":"RL-44","vertex":7},{"id":"RL-45","segment":7,"t":0.25},{"id":"RL-46","segment":8,"t":0.076659},{"id":"RL-47","segment":8,"t":0.857334},{"id":"RL-48","vertex":10},{"id":"RL-49","vertex":13},{"id":"RL-50","segment":13,"t":0.255606}],[{"id":"RL-38","vertex":1},{"id":"RL-39","vertex":0}],[{"id":"RL-39","vertex":0},{"id":"RL-40","vertex":1}]]};
+// Editable topology: station references follow their pins; matching junction IDs move together. Other points are free bends.
+window.NC_RAIL_GEOMETRY = {
+  "version": 1,
+  "lines": {
+    "red": [
+      [
+        {
+          "s": "RL-01"
+        },
+        {
+          "s": "RL-02"
+        },
+        {
+          "s": "RL-03"
+        },
+        {
+          "s": "RL-04"
+        },
+        {
+          "s": "RL-05"
+        },
+        {
+          "s": "RL-06"
+        },
+        {
+          "s": "RL-07"
+        },
+        {
+          "s": "RL-08"
+        },
+        {
+          "s": "RL-09"
+        },
+        {
+          "s": "RL-10"
+        },
+        {
+          "s": "RL-11"
+        }
+      ]
+    ],
+    "green": [
+      [
+        {
+          "s": "RL-04"
+        },
+        {
+          "s": "RL-12"
+        },
+        {
+          "s": "RL-13"
+        },
+        {
+          "s": "RL-14"
+        },
+        {
+          "s": "RL-15"
+        },
+        {
+          "s": "RL-16"
+        },
+        {
+          "s": "RL-11"
+        },
+        {
+          "s": "RL-17"
+        }
+      ]
+    ],
+    "blue": [
+      [
+        {
+          "s": "RL-06"
+        },
+        {
+          "s": "RL-18"
+        },
+        {
+          "s": "RL-19"
+        },
+        {
+          "s": "RL-20"
+        },
+        {
+          "s": "RL-21"
+        },
+        {
+          "s": "RL-22"
+        },
+        {
+          "s": "RL-23"
+        },
+        {
+          "s": "RL-24"
+        },
+        {
+          "s": "RL-25"
+        }
+      ]
+    ],
+    "orange": [
+      [
+        {
+          "s": "RL-23"
+        },
+        {
+          "s": "RL-26"
+        },
+        {
+          "s": "RL-27"
+        },
+        {
+          "s": "RL-28"
+        },
+        {
+          "s": "RL-29"
+        },
+        {
+          "s": "RL-30"
+        },
+        {
+          "s": "RL-31"
+        }
+      ]
+    ],
+    "cargo": [
+      [
+        {
+          "x": 2456,
+          "y": -120
+        },
+        {
+          "s": "RL-37"
+        },
+        {
+          "x": 2456,
+          "y": 1733
+        },
+        {
+          "s": "RL-36"
+        },
+        {
+          "x": 5908,
+          "y": 4309,
+          "j": "cargo-east"
+        },
+        {
+          "s": "RL-34"
+        },
+        {
+          "s": "RL-33"
+        },
+        {
+          "x": 3621,
+          "y": 5056
+        },
+        {
+          "x": 3527,
+          "y": 5232
+        },
+        {
+          "x": 2707,
+          "y": 5205
+        },
+        {
+          "x": 2715,
+          "y": 5404
+        },
+        {
+          "x": 2364,
+          "y": 5408
+        },
+        {
+          "s": "RL-32"
+        },
+        {
+          "x": 2860,
+          "y": 6025
+        },
+        {
+          "x": 2846,
+          "y": 6661
+        },
+        {
+          "x": 2020,
+          "y": 7371
+        },
+        {
+          "x": 2041,
+          "y": 8742,
+          "j": "cargo-south"
+        },
+        {
+          "x": 1827,
+          "y": 10405
+        }
+      ],
+      [
+        {
+          "s": "RL-34"
+        },
+        {
+          "x": 5747,
+          "y": 5916
+        },
+        {
+          "s": "RL-35"
+        },
+        {
+          "x": 6763,
+          "y": 6830
+        },
+        {
+          "x": 6054,
+          "y": 8748
+        },
+        {
+          "x": 2041,
+          "y": 8742,
+          "j": "cargo-south"
+        }
+      ],
+      [
+        {
+          "x": 5908,
+          "y": 4309,
+          "j": "cargo-east"
+        },
+        {
+          "x": 7933,
+          "y": 4306
+        }
+      ]
+    ],
+    "mono": [
+      [
+        {
+          "s": "RL-39"
+        },
+        {
+          "s": "RL-41"
+        },
+        {
+          "s": "RL-42"
+        },
+        {
+          "s": "RL-43"
+        },
+        {
+          "x": 2844,
+          "y": 3672
+        },
+        {
+          "x": 2755,
+          "y": 4013
+        },
+        {
+          "s": "RL-44"
+        },
+        {
+          "s": "RL-45"
+        },
+        {
+          "s": "RL-46"
+        },
+        {
+          "s": "RL-47"
+        },
+        {
+          "s": "RL-48"
+        },
+        {
+          "x": 3953,
+          "y": 5095
+        },
+        {
+          "x": 4541,
+          "y": 5418
+        },
+        {
+          "s": "RL-49"
+        },
+        {
+          "s": "RL-50"
+        },
+        {
+          "s": "RL-39"
+        }
+      ],
+      [
+        {
+          "s": "RL-39"
+        },
+        {
+          "s": "RL-38"
+        }
+      ],
+      [
+        {
+          "s": "RL-39"
+        },
+        {
+          "s": "RL-40"
+        }
+      ]
+    ]
+  }
+};

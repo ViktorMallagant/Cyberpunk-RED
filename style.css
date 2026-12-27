@@ -42,3 +42,17 @@ button.map-label:hover,button.map-label:focus-visible{color:#a2fbff;background:#
 .atlas-logo{position:absolute;transform:translate(-50%,-50%);object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 0 2px #080c10) drop-shadow(0 0 3px #080c10)}
 /* Keep the station dot itself registered to the rail centerline at high zoom. */
 .marker.rail-marker.full{transform:translate(-10px,-50%)}
+
+
+/* Rail bend editing uses a screen-space handle layer, above pin markers and below controls. */
+#bend-handles{position:absolute;inset:0;z-index:5;pointer-events:none}
+.bend-handle{position:absolute;pointer-events:auto;width:14px;height:14px;min-width:0;padding:0;background:#0b1c25;border:2px solid #ffe097;border-radius:2px;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #10151cd9;cursor:crosshair}
+.bend-handle.junction{border-color:#8cf9ff;transform:translate(-50%,-50%) rotate(45deg)}
+.bend-handle.selected,.bend-handle:hover{background:#ffe097;border-color:white;box-shadow:0 0 0 3px #f3c35fa0;z-index:1}
+.editor-modes{display:flex;gap:5px;margin-bottom:7px}
+.editor-modes button{margin-top:0}
+.bend-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.bend-controls select{flex:1 1 120px;min-width:0;width:auto;font-size:11px;margin:0;padding:7px}
+.bend-instructions{line-height:1.4;margin:6px 0}
+.atlas-logo[data-logo-id="LG-EURO-LE"]{border-radius:48%}
+@media(max-width:760px){.bend-controls select{flex:1 1 95px}.editor{max-height:48%;overflow:auto}}
