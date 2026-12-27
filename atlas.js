@@ -17,9 +17,9 @@ function validPatch(p){return p&&((p.x===null&&p.y===null)||(Number.isFinite(p.x
 function validRailPatch(p){return p&&Number.isFinite(p.x)&&p.x>=0&&p.x<=railBounds.width&&Number.isFinite(p.y)&&p.y>=0&&p.y<=railBounds.height&&["approximate","verified"].includes(p.positionStatus);}
 try{const old=JSON.parse(localStorage.getItem("nc2045-rail-edits-v1")||"{}");for(const [id,p] of Object.entries(old))if(byId.get(id)?.rail&&validRailPatch(p)){
   const original=publishedEntries.get(id);
-  if(p.x!==original.x||p.y!==original.y||p.positionStatus!==original.positionStatus)railEdits[id]={x:p.x,y:p.y,positionStatus:p.positionStatus};
+  if(p.x!==original.x||p.y!==original.y||(p.positionStatus!==original.positionStatus&&original.positionStatus!=="verified"))railEdits[id]={x:p.x,y:p.y,positionStatus:p.positionStatus};
 }localStorage.setItem("nc2045-rail-edits-v1",JSON.stringify(railEdits));}catch{}
-try{const old=JSON.parse(localStorage.getItem(geometryKey)||"{}");for(const [id,paths] of Object.entries(old))if(validGeometry(id,paths)&&JSON.stringify(paths)!==JSON.stringify(publishedGeometry[id]))railGeometryEdits[id]=paths;}catch{}
+try{const old=JSON.parse(localStorage.getItem(geometryKey)||"{}");for(const [id,paths] of Object.entries(old))if(validGeometry(id,paths)&&JSON.stringify(paths)!==JSON.stringify(publishedGeometry[id]))railGeometryEdits[id]=paths;localStorage.setItem(geometryKey,JSON.stringify(railGeometryEdits));}catch{}
 function validBend(p){return p&&Number.isFinite(p.x)&&p.x>=-2000&&p.x<=railBounds.width+2000&&Number.isFinite(p.y)&&p.y>=-2000&&p.y<=railBounds.height+2000;}
 function validGeometry(id,paths){
   const canonical=publishedGeometry[id];if(!Array.isArray(canonical)||!Array.isArray(paths)||paths.length!==canonical.length)return false;
@@ -146,7 +146,8 @@ function clampView(){const mw=map.clientWidth,mh=map.clientHeight,margin=120,w=s
 function updateView(){clampView();schedule();}
 function centerAt(x,y,s){scale=Math.min(maxScale,Math.max(minScale,s));tx=map.clientWidth/2-x*scale;ty=map.clientHeight/2-y*scale;updateView();}
 function cityOverview(){minScale=Math.min(map.clientWidth/W,map.clientHeight/H)*.7;const s=Math.min(map.clientWidth/5600,map.clientHeight/7200)*.94;centerAt(3400,4750,s);}
-function focusDistrict(code,setFilter){const d=byDistrict.get(code);if(!d)return;if(setFilter){district.value=code;selected=null;search.value="";renderDetail();renderEditor();refresh();}centerAt(d.x,d.y,Math.max(.32,Math.min(.8,map.clientHeight/1050)));}
+function focusDistrict(code,setFilter){const d=byDistrict.get(code);if(!d)return;if(setFilter){district.value=code;selected=null;search.value="";renderDetail();renderEditor();refresh();}const review=locations.filter(l=>l.district===code&&isPlaced(l)),pending=review.some(l=>l.positionStatus==="approximate");
+if(pending&&review.length>1){const xs=review.map(l=>l.x),ys=review.map(l=>l.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const fit=Math.min(.8,Math.max(90,map.clientWidth-100)/Math.max(100,maxX-minX),Math.max(90,map.clientHeight-140)/Math.max(100,maxY-minY));centerAt((minX+maxX)/2,(minY+maxY)/2,fit);}else centerAt(d.x,d.y,Math.max(.32,Math.min(.8,map.clientHeight/1050)));}
 function zoomTo(s,cx=map.clientWidth/2,cy=map.clientHeight/2){const old=scale;scale=Math.max(minScale,Math.min(maxScale,s));tx=cx-(cx-tx)*scale/old;ty=cy-(cy-ty)*scale/old;updateView();}
 function local(e){const r=map.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 function atlasPoint(e){const p=local(e);return {x:Math.round((p.x-tx)/scale),y:Math.round((p.y-ty)/scale)};}
@@ -204,5 +205,6 @@ $("toggle-rail").onclick=()=>setRail(!showRail);
 syncRail();
 refresh();cityOverview();loadLayer();
 })();
+
 
 
