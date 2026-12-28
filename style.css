@@ -56,3 +56,7 @@ button.map-label:hover,button.map-label:focus-visible{color:#a2fbff;background:#
 .bend-instructions{line-height:1.4;margin:6px 0}
 .atlas-logo[data-logo-id="LG-EURO-LE"]{border-radius:48%}
 @media(max-width:760px){.bend-controls select{flex:1 1 95px}.editor{max-height:48%;overflow:auto}}
+
+/* Compact paired filters leave more room for the directory and detail card. */
+.directory-filters{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:end}.directory-filters>div{min-width:0}.directory-filters select{width:100%;min-width:0;text-overflow:ellipsis}.security-meta,#tooltip .security-meta{color:var(--text);font-weight:600}.detail .meta.security-meta{color:var(--text)}
+@media(max-width:760px){.directory-filters{gap:6px}.directory-filters select{padding:5px 6px;font-size:12px}.detail p{display:block}}

@@ -12,7 +12,11 @@ The location index records the guide's printed page numbers, rather than copying
 
 The separate **Rails** overlay uses the six lines from the sourcebook’s rail flashmap (printed p. 27). All 50 stops have a global ID RL-01 … RL-50, preserving the rail diagram’s original number without colliding with district locations. Transfer stations are stored once, with multiple line IDs. The rail-data.js file records station positions and route centerlines in original atlas pixels. All 50 rail stop positions and route geometry have been reviewed and finalized for the campaign atlas. The source rail network is schematic rather than surveyed entrances or property footprints. The cargo line extends east of the source atlas, so the map becomes wider when Rails is enabled. The Labels, Pins, Logos, and Rails overlays have independent controls; each individual rail line can be filtered. The Executive Monorail loop and its two branches meet at RL-39 (Charter Hill Station).
 
-Downtown’s 23 location pins are verified. Little Europe’s 23 locations are verified, originally plotted by registering the numbered markers on the guide’s district map (printed p. 55) against the atlas. Upper Marina’s 40 numbered locations (printed p. 67) are provisionally plotted and ready for review. Rail stops do not change the location numbering or guide entries.
+Downtown’s 23 location pins are verified. Little Europe’s 23 locations are verified, originally plotted by registering the numbered markers on the guide’s district map (printed p. 55) against the atlas. Upper Marina’s 40 numbered locations (printed p. 67) are verified. The Hot Zone’s 11 numbered locations (printed p. 91) are provisionally plotted and ready for review. Rail stops do not change the location numbering or guide entries.
+
+## Location details and filters
+
+Hover over a location to see its Security Code, encounter faction and intensity; the sidebar shows that information beneath the description, with district codes and source reference below. Security Codes are transcribed as factual guide metadata when individually listed; sublocations may have no separate code. The Place type filter combines with district, search and placed-only filters and applies to the directory and pins. Place types are campaign browsing tags rather than official guide classifications; mixed-use locations may have several. Rail routes and logos retain separate overlay controls.
 
 ## Running
 
