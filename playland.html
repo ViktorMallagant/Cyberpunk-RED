@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11151c"><title>Playland by the Sea • Night City 2045 Atlas</title>
+<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="playland.css?v=1"><script defer src="playland-data.js?v=1"></script><script defer src="playland.js?v=1"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="Return to Night City Atlas"><img class="brand-mark" src="assets/cpr-logo.webp" alt="" width="46" height="46"><span><strong>PLAYLAND BY THE SEA</strong><small>NIGHT CITY 2045 / PARK ATLAS</small></span></a><div class="top-actions"><a class="back-link" href="./">← City atlas</a></div></header>
+<main class="layout"><aside class="sidebar" aria-label="Location directory">
+<div class="directory-head"><div class="eyebrow">PARK LOCATION DIRECTORY</div><h1>Explore Playland.</h1><p>Six lands, 52 locations. Select a place to zoom in.</p>
+<label class="sr" for="search">Search locations</label><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="e.g. PL-05, The Big Wheel"></div>
+<div class="directory-filters"><div><label for="zone">Land</label><select id="zone"><option value="">All lands</option></select></div><div><label for="place-type">Place type</label><select id="place-type"><option value="">All types</option></select></div></div>
+<div class="directory-meta"><span id="count"></span><button class="linkbtn" id="clear">Clear filters</button></div></div>
+<section id="detail" class="detail" hidden aria-live="polite"></section><div id="location-list" class="location-list" aria-label="Search results"></div>
+<footer class="side-footer"><span>Night City 2045, R. Talsorian Games</span><button class="linkbtn" id="help-toggle">About / Help</button></footer></aside>
+<section class="map-area" aria-label="Interactive Playland park map"><div id="map" tabindex="0" aria-label="Playland map. Scroll or pinch to zoom; drag or use arrows to pan.">
+<div id="stage" aria-hidden="true"><img draggable="false" src="assets/playland-0.webp" class="park-tile tl" alt=""><img draggable="false" src="assets/playland-1.webp" class="park-tile tr" alt=""><img draggable="false" src="assets/playland-2.webp" class="park-tile bl" alt=""><img draggable="false" src="assets/playland-3.webp" class="park-tile br" alt=""></div>
+<div id="markers"></div><div id="tooltip" role="tooltip" hidden></div>
+<div class="map-toolbar"><button id="toggle-pins" aria-pressed="true">Pins on</button><button id="park-overview">Park overview</button></div>
+<div class="zoom-controls"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="reset" title="Park overview" aria-label="Park overview">⌂</button></div>
+<div id="map-error" hidden><strong>Map image unavailable</strong><p>Reload the page to retry.</p></div><div class="map-bottom"><div><i class="legend-dot"></i> Attraction marker</div><span id="zoom-label"></span></div></div>
+<div class="statusbar"><span id="status">Loading park map…</span><span id="coords">X — Y —</span></div></section></main>
+<dialog id="help"><button id="close-help" class="close" aria-label="Close help">×</button><h2>Playland by the Sea</h2><p>Explore the six lands using the 52 numbered points on the map. Search by location name or PL ID, filter by land or type, and select an attraction to read its details. All attraction security codes are inherited from their land, since the guide lists codes by land rather than individually.</p><p>Drag to pan, scroll or pinch to zoom, and hover over a pin for its name and security information. Toggle pins off to read the original map without overlays.</p><p>Artwork © R. Talsorian Games. Unofficial campaign reference based on <em>Night City 2045</em>, pp. 301–311. The sourcebook PDF is not distributed here.</p></dialog></body></html>
